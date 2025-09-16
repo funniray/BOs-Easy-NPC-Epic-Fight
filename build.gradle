@@ -1,37 +1,98 @@
-subprojects {
+plugins {
+  id 'maven-publish'
+  id 'dev.architectury.loom' version '1.11-SNAPSHOT'
+}
 
-  apply plugin: 'java'
+base {
+  archivesName = "${mod_id}_${project.minecraft_version}"
+}
 
-  java.toolchain.languageVersion = JavaLanguageVersion.of(17)
-  java.withSourcesJar()
-  java.withJavadocJar()
+// Mojang ships Java 17 to end users in 1.18+.
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
-  repositories {
-    mavenCentral()
-    maven {
-      url "https://www.cursemaven.com"
-      content {
-        includeGroup "curse.maven"
-      }
+loom {
+  silentMojangMappingsLicense()
+
+//  forge {
+//    mixinConfig 'easy_npc_epic_fight.mixins.json'
+//  }
+}
+
+// Curse Maven
+repositories {
+  maven {
+    url "https://www.cursemaven.com"
+    content {
+      includeGroup "curse.maven"
     }
   }
-
-  tasks.register('wrapper', Wrapper) {
-    gradleVersion = '7.6.3'
+  maven {
+    name = "Maven (local)"
+    url = "file:///${project.projectDir}/.mcmodsrepo"
   }
+}
 
-  tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
+dependencies {
+  minecraft "net.minecraft:minecraft:$project.minecraft_version"
+  mappings loom.officialMojangMappings()
+  forge "net.minecraftforge:forge:$project.forge_version"
+
+  // Integration test dependencies
+  modApi "curse.maven:easy-npc-559312:${project.easy_npc_mod}"
+  modRuntimeOnly "curse.maven:easy-npc-559312:${project.easy_npc_mod}"
+  modRuntimeOnly "curse.maven:epic_fight-405076:${project.epic_fight_mod}"
+
+  // Additional helpful Mods for development (runtime dependency)
+  modRuntimeOnly "curse.maven:xaeros_minimap-263420:${project.xaeros_minimap_mod}"
+  modRuntimeOnly "curse.maven:spark-361579:${project.spark_mod}"
+}
+
+processResources {
+  inputs.property 'version', project.version
+
+  filesMatching('META-INF/mods.toml') {
+    expand version: inputs.properties.version
   }
+}
 
-  tasks.withType(GenerateModuleMetadata).configureEach {
-    enabled = false
+// Example for how to get properties into the manifest for reading by the runtime..
+jar {
+  manifest {
+    attributes([
+        "Specification-Title"     : "${project.mod_name}",
+        "Specification-Vendor"    : "${project.vendor_name}",
+        "Specification-Version"   : "1", // We are version 1 of ourselves
+        "Implementation-Title"    : project.name,
+        "Implementation-Version"  : "${project.version}",
+        "Implementation-Vendor"   : "${project.mod_id}",
+        "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+    ])
   }
+}
 
-  tasks.withType(Javadoc).configureEach {
-    enabled = false
+java {
+  // Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
+  // if it is present.
+  // If you remove this line, sources will not be generated.
+  withSourcesJar()
+
+  sourceCompatibility = JavaVersion.VERSION_17
+  targetCompatibility = JavaVersion.VERSION_17
+}
+
+publishing {
+  publications {
+    mavenJava(MavenPublication) {
+      artifact jar
+    }
   }
+  repositories {
+    maven {
+      url "file:///${project.projectDir}/.mcmodsrepo"
+    }
+  }
+}
 
-  tasks.register("prepareKotlinBuildScriptModel") {}
-
+tasks.withType(JavaCompile).configureEach {
+  options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
 }

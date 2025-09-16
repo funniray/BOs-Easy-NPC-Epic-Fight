@@ -19,7 +19,7 @@ license = "MIT"
 # A list of mods - how many allowed here is determined by the individual mod loader
 [[mods]] #mandatory
 modId = "easy_npc_epic_fight"
-version = "${file.jarVersion}"
+version = "${version}"
 displayName = "Bo's Easy NPC: Epic Fight"
 displayURL = "https://legacy.curseforge.com/minecraft/mc-mods/easy-npc-epic-fight"
 logoFile = "logo.png"
