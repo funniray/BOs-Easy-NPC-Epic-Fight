@@ -36,47 +36,46 @@ import de.markusbordihn.easynpcepicfight.entity.npc.SkeletonEF;
 import de.markusbordihn.easynpcepicfight.entity.npc.WitherSkeletonEF;
 import de.markusbordihn.easynpcepicfight.entity.npc.ZombieEF;
 import de.markusbordihn.easynpcepicfight.entity.npc.ZombieVillagerEF;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Evoker;
 import net.minecraft.world.entity.monster.Illusioner;
-import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
-@EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber
 public class ModEntityType {
   public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
-      DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, Constants.MOD_ID);
+      DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, Constants.MOD_ID);
 
-  public static final RegistryObject<EntityType<IllagerEF>> EVOKER =
+  public static final DeferredHolder<EntityType<?>, EntityType<IllagerEF>> EVOKER =
       ENTITY_TYPES.register(Illager.ID_EVOKER, () -> ModEntityTypes.EVOKER);
-  public static final RegistryObject<EntityType<HumanoidEF>> HUMANOID =
+  public static final DeferredHolder<EntityType<?>, EntityType<HumanoidEF>> HUMANOID =
       ENTITY_TYPES.register(Humanoid.ID, () -> ModEntityTypes.HUMANOID);
-  public static final RegistryObject<EntityType<HumanoidSlimEF>> HUMANOID_SLIM =
+  public static final DeferredHolder<EntityType<?>, EntityType<HumanoidSlimEF>> HUMANOID_SLIM =
       ENTITY_TYPES.register(HumanoidSlim.ID, () -> ModEntityTypes.HUMANOID_SLIM);
-  public static final RegistryObject<EntityType<HuskEF>> HUSK =
+  public static final DeferredHolder<EntityType<?>, EntityType<HuskEF>> HUSK =
       ENTITY_TYPES.register(Zombie.ID_HUSK, () -> ModEntityTypes.HUSK);
-  public static final RegistryObject<EntityType<IllagerEF>> ILLUSIONER =
+  public static final DeferredHolder<EntityType<?>, EntityType<IllagerEF>> ILLUSIONER =
       ENTITY_TYPES.register(Illager.ID_ILLUSIONER, () -> ModEntityTypes.ILLUSIONER);
-  public static final RegistryObject<EntityType<IronGolemEF>> IRON_GOLEM =
+  public static final DeferredHolder<EntityType<?>, EntityType<IronGolemEF>> IRON_GOLEM =
       ENTITY_TYPES.register(IronGolem.ID, () -> ModEntityTypes.IRON_GOLEM);
-  public static final RegistryObject<EntityType<SkeletonEF>> SKELETON =
+  public static final DeferredHolder<EntityType<?>, EntityType<SkeletonEF>> SKELETON =
       ENTITY_TYPES.register(Skeleton.ID, () -> ModEntityTypes.SKELETON);
-  public static final RegistryObject<EntityType<SkeletonEF>> STRAY =
+  public static final DeferredHolder<EntityType<?>, EntityType<SkeletonEF>> STRAY =
       ENTITY_TYPES.register(Skeleton.ID_STRAY, () -> ModEntityTypes.STRAY);
-  public static final RegistryObject<EntityType<IllagerEF>> PILLAGER =
+  public static final DeferredHolder<EntityType<?>, EntityType<IllagerEF>> PILLAGER =
       ENTITY_TYPES.register(Illager.ID_PILLAGER, () -> ModEntityTypes.PILLAGER);
-  public static final RegistryObject<EntityType<IllagerEF>> VINDICATOR =
+  public static final DeferredHolder<EntityType<?>, EntityType<IllagerEF>> VINDICATOR =
       ENTITY_TYPES.register(Illager.ID_VINDICATOR, () -> ModEntityTypes.VINDICATOR);
-  public static final RegistryObject<EntityType<WitherSkeletonEF>> WITHER_SKELETON =
+  public static final DeferredHolder<EntityType<?>, EntityType<WitherSkeletonEF>> WITHER_SKELETON =
       ENTITY_TYPES.register(Skeleton.ID_WITHER_SKELETON, () -> ModEntityTypes.WITHER_SKELETON);
-  public static final RegistryObject<EntityType<ZombieEF>> ZOMBIE =
+  public static final DeferredHolder<EntityType<?>, EntityType<ZombieEF>> ZOMBIE =
       ENTITY_TYPES.register(Zombie.ID, () -> ModEntityTypes.ZOMBIE);
-  public static final RegistryObject<EntityType<ZombieVillagerEF>> ZOMBIE_VILLAGER =
+  public static final DeferredHolder<EntityType<?>, EntityType<ZombieVillagerEF>> ZOMBIE_VILLAGER =
       ENTITY_TYPES.register(ZombieVillager.ID, () -> ModEntityTypes.ZOMBIE_VILLAGER);
 
   protected ModEntityType() {}

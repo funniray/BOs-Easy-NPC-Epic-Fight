@@ -23,7 +23,6 @@ import de.markusbordihn.easynpc.item.ModSpawnEggItem;
 import de.markusbordihn.easynpcepicfight.Constants;
 import java.util.List;
 import java.util.function.Supplier;
-import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
@@ -31,7 +30,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
 
 public class EasyNPCEpicFightSpawnEggItem extends ModSpawnEggItem {
 
@@ -41,7 +40,7 @@ public class EasyNPCEpicFightSpawnEggItem extends ModSpawnEggItem {
   }
 
   @Override
-  public Component getName(ItemStack itemStack) {
+  public @NotNull Component getName(ItemStack itemStack) {
     String descriptionId = this.getDescriptionId(itemStack);
     return descriptionId.contains("_spawn_egg")
         ? Component.translatable(
@@ -55,8 +54,8 @@ public class EasyNPCEpicFightSpawnEggItem extends ModSpawnEggItem {
 
   @Override
   public void appendHoverText(
-      ItemStack itemStack, @Nullable Level level, List<Component> list, TooltipFlag flag) {
-    super.appendHoverText(itemStack, level, list, flag);
+          @NotNull ItemStack itemStack, @NotNull TooltipContext tooltipContext, @NotNull List<Component> list, @NotNull TooltipFlag flag) {
+    super.appendHoverText(itemStack, tooltipContext, list, flag);
     list.add(Component.translatable(Constants.TEXT_ITEM_PREFIX + "spawn_egg.tooltip"));
     list.add(
         Component.translatable(Constants.TEXT_ITEM_PREFIX + "spawn_egg.tooltip_note")

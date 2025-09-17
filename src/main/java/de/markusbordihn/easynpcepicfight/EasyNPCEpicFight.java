@@ -19,15 +19,10 @@
 
 package de.markusbordihn.easynpcepicfight;
 
-import de.markusbordihn.easynpcepicfight.client.renderer.ClientRenderer;
 import de.markusbordihn.easynpcepicfight.entity.ModEntityType;
 import de.markusbordihn.easynpcepicfight.item.ModItems;
-import de.markusbordihn.easynpcepicfight.tabs.EasyNPCEpicFightTab;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -37,9 +32,7 @@ public class EasyNPCEpicFight {
   public static final Logger log =
       LogManager.getLogger(de.markusbordihn.easynpc.Constants.LOG_NAME);
 
-  public EasyNPCEpicFight() {
-    final IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
-
+  public EasyNPCEpicFight(IEventBus modEventBus) {
     log.info("{} Constants ...", de.markusbordihn.easynpc.Constants.LOG_REGISTER_PREFIX);
 
     log.info("{} Entity Types ...", de.markusbordihn.easynpc.Constants.LOG_REGISTER_PREFIX);
@@ -47,15 +40,5 @@ public class EasyNPCEpicFight {
 
     log.info("{} Items ...", de.markusbordihn.easynpc.Constants.LOG_REGISTER_PREFIX);
     ModItems.ITEMS.register(modEventBus);
-
-    DistExecutor.unsafeRunWhenOn(
-        Dist.CLIENT,
-        () ->
-            () -> {
-              log.info(
-                  "{} Client events ...", de.markusbordihn.easynpc.Constants.LOG_REGISTER_PREFIX);
-              modEventBus.addListener(ClientRenderer::registerEntityRenderers);
-              EasyNPCEpicFightTab.CREATIVE_TABS.register(modEventBus);
-            });
   }
 }
